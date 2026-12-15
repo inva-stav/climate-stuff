@@ -58,12 +58,13 @@
 <p style="margin:10px 0 4px 0; line-height:19.5px;">
 <b>{{ item.title }}</b>
 </p>
-{% if item.who or item.when or item.where or item.url %}
+{% if item.who or item.when or item.where or item.contact or item.url %}
 <p style="margin:4px 0; line-height:19.5px;">
 {% if item.who %}<b>WHO: </b>{{ item.who }}<br>{% endif %}
-{% if item.when %}<b>WHEN: </b>{{ item.when }}<br>{% endif %}
+{% if item.when %}<b>WHEN:</b> {{ item.when }}<br>{% endif %}
 {% if item.where %}<b>WHERE: </b>{{ item.where }}<br>{% endif %}
-{% if item.url %}<b>{% if item.is_opportunity %}Apply{% else %}RSVP{% endif %}: </b><a href="{{ item.url }}" style="color:#007C89;">here</a>{% endif %}
+{% if item.contact %}<b>POINT OF CONTACT: </b>{{ item.contact }}<br>{% endif %}
+{% if item.url %}<b>{% if item.is_opportunity %}APPLY{% elif item.is_register %}REGISTER{% else %}RSVP{% endif %} </b><a href="{{ item.url }}" style="color:#007C89;">here</a><b>.</b>{% endif %}
 </p>
 {% endif %}
 {% if item.description %}
